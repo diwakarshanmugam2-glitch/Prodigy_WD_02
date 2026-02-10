@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Stopwatch | Rolex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Dynamic Background -->
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="glass-overlay"></div>
+
+        <header>
+            <h1>Rolex<span class="dot">.</span></h1>
+        </header>
+
+        <main>
+            <div class="watch-container">
+                <div class="watch-strap top"></div>
+
+                <div class="watch-case">
+                    <div class="watch-crown"></div>
+
+                    <div class="timer-circle-wrapper">
+                        <!-- The SVG Circle for the progress ring -->
+                        <svg class="progress-ring" width="320" height="320">
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#00f2fe;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#4facfe;stop-opacity:1" />
+                                </linearGradient>
+                                <linearGradient id="gradient-half" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff00cc;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#333399;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.05)" stroke-width="8"
+                                fill="transparent" r="150" cx="160" cy="160" />
+                            <circle class="progress-ring__circle" stroke="url(#gradient)" stroke-width="8"
+                                fill="transparent" r="150" cx="160" cy="160" />
+                            <!-- Half circle decoration as requested -->
+                            <path class="half-circle-deco" d="M 10 160 A 150 150 0 0 1 310 160"
+                                stroke="url(#gradient-half)" stroke-width="2" fill="none" opacity="0.5" />
+                        </svg>
+
+                        <div class="time-display">
+                            <span id="display-minutes">00</span><span class="colon">:</span><span
+                                id="display-seconds">00</span><span class="colon">.</span><span
+                                id="display-milliseconds">00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="watch-strap bottom"></div>
+
+                <div class="controls">
+                    <button id="btn-reset" class="btn btn-secondary" disabled>Reset</button>
+                    <button id="btn-start-pause" class="btn btn-primary">Start</button>
+                    <button id="btn-lap" class="btn btn-secondary" disabled>Lap</button>
+                </div>
+            </div>
+
+            <div class="laps-container">
+                <div class="laps-header">
+                    <span>Lap</span>
+                    <span>Time</span>
+                    <span>Total</span>
+                </div>
+                <ul id="laps-list" class="laps-list">
+                    <!-- Laps will be injected here -->
+                </ul>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
